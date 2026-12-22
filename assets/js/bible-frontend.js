@@ -213,7 +213,7 @@
   var CHAPTER_AND = "(?:ir|bei|ar|arba)";
   var chapterListRx = new RegExp(
     "^" + CHAPTER_ITEM + "(?:(?:\\s*,\\s*(?:" + CHAPTER_AND + "\\s+)?|\\s+" + CHAPTER_AND + "\\s+)" + CHAPTER_ITEM + ")+" +
-    "(?=\\s+(?:skyri(?:ai|ų|ams|us|ais|uose|uos)(?!\\p{L})|sk\\.))",
+    "\\s+(?:skyri(?:ai|ų|ams|us|ais|uose|uos)(?!\\p{L})|sk\\.)",
     "u"
   );
 
@@ -366,14 +366,15 @@
       // Dot (.) = same chapter, different verse(s):  10,29.31  or  17,4-6. 24-41
       // Semicolon (;) = same book, new chapter:verse: ; 18,9-12
       var contPos = lastIndex;
-      var lastChapter = ref.chapter; // track current chapter context
+      // Chapter for dot continuations; none after a list: "2, 7 skyriuose. 14 …"
+      var lastChapter = list ? null : ref.chapter;
 
       while (contPos < text.length) {
         var remaining = text.substring(contPos);
 
         // ── Try DOT continuation first (same chapter, new verse) ──
         var dotMatch = remaining.match(/^(\s*\.\s*)(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/);
-        if (dotMatch) {
+        if (dotMatch && lastChapter) {
           // Make sure this isn't the start of a decimal or sentence
           // (dot continuation must have a digit right after optional space)
           var dotVerseStart = parseInt(dotMatch[2], 10);
@@ -419,6 +420,17 @@
           break; // let the main regex handle it as a new book
         }
 
+        // "Dan 2, 4; 7, 8 skyriai": chapters after the semicolon
+        var contList = chapterList(afterSemi, bookNum);
+        if (contList) {
+          segments.push({ type: "text", value: semiMatch[0] });
+          segments = segments.concat(contList.parts);
+          contPos += semiMatch[0].length + contList.length;
+          lastIndex = contPos;
+          lastChapter = null;
+          continue;
+        }
+
         // "N BookName" pattern: "; 2 Metraščių 32,1" or "; 1 Sam 13:8"
         // Key insight: valid SAME-BOOK continuations always look like
         //   "18,9-12" or "3:7" or "3,13-4,3"  (number + separator, no space)
@@ -430,16 +442,6 @@
           if (/^[^\d]/.test(afterNumSpace)) {
             break; // e.g. "2 Metraščių..." → new book reference
           }
-        }
-
-        // "Dan 2, 4; 7, 8 skyriai": chapters after the semicolon
-        var contList = chapterList(afterSemi, bookNum);
-        if (contList) {
-          segments.push({ type: "text", value: semiMatch[0] });
-          segments = segments.concat(contList.parts);
-          contPos += semiMatch[0].length + contList.length;
-          lastIndex = contPos;
-          break;
         }
 
         // Try to match a continuation reference

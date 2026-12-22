@@ -68,6 +68,10 @@ const cases = {
     'Danieliaus knygoje 2, 7–9, 11 ir 12 skyriai': ['Danieliaus knygoje 2 = 340 2', '7–9 = 340 7-9', '11 = 340 11', '12 = 340 12'],
     'Dan 2, 4; 7, 8 skyriai': ['Dan 2, 4 = 340 2:4', '7 = 340 7', '8 = 340 8'],
     'Dan 2, 7 ir 8 skyriai; Mt 24, 15': ['Dan 2 = 340 2', '7 = 340 7', '8 = 340 8', 'Mt 24, 15 = 470 24:15'],
+    'Dan 2,4; 7 ir 8 skyriai': ['Dan 2,4 = 340 2:4', '7 = 340 7', '8 = 340 8'],
+    'Dan 2, 3 skyriai; 7, 8 skyriai; 9, 1': ['Dan 2 = 340 2', '3 = 340 3', '7 = 340 7', '8 = 340 8', '; 9, 1 = 340 9:1'],
+    'Dan 2, 7 skyriuose. 14 klausimas': ['Dan 2 = 340 2', '7 = 340 7'],
+    'Dan 2, 7 skyriai; 2 Kor 5 ir 6 skyriai': ['Dan 2 = 340 2', '7 = 340 7', '2 Kor 5 = 540 5', '6 = 540 6'],
     // Still verses
     'Dan 2, 7': ['Dan 2, 7 = 340 2:7'],
     'Dan 2, 7 ir 8 eilutės': ['Dan 2, 7 = 340 2:7'],
