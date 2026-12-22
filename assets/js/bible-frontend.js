@@ -204,6 +204,34 @@
     "gu"
   );
 
+  /*
+   * List of chapters: "Danieliaus 2, 7 ir 8 skyrių", "2 Kor 8, 9 sk.".
+   * Without the plural "skyriai" at the end the comma means a verse. The
+   * singular stays a verse too: "Įst 30, 1–10 skyriuje".
+   */
+  var CHAPTER_ITEM = "\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?";
+  var CHAPTER_AND = "(?:ir|bei|ar|arba)";
+  var chapterListRx = new RegExp(
+    "^" + CHAPTER_ITEM + "(?:(?:\\s*,\\s*(?:" + CHAPTER_AND + "\\s+)?|\\s+" + CHAPTER_AND + "\\s+)" + CHAPTER_ITEM + ")+" +
+    "(?=\\s+(?:skyri(?:ai|ų|ams|us|ais|uose|uos)(?!\\p{L})|sk\\.))",
+    "u"
+  );
+
+  // Text and link segments of the chapter list that s starts with, or null.
+  function chapterList(s, bookNum) {
+    var m = SINGLE_CHAPTER[bookNum] ? null : chapterListRx.exec(s);
+    if (!m) return null;
+    var parts = m[0].split(new RegExp("(" + CHAPTER_ITEM + ")")).filter(Boolean).map(function (part) {
+      if (!/^\d/.test(part)) return { type: "text", value: part };
+      var n = part.split(/\s*[-–]\s*/);
+      return { type: "ref", value: part, bookNum: bookNum, ref: parseRef(n[0], null, null, null, n[1]) };
+    });
+    var valid = parts.every(function (part) {
+      return part.type === "text" || (part.ref.chapter >= 1 && part.ref.chapter <= 200);
+    });
+    return valid ? { length: m[0].length, parts: parts } : null;
+  }
+
   /**
    * Parse a reference match into a structured object
    * Works for both main regex (offset 2-6) and continuation regex (offset 1-5)
@@ -317,15 +345,22 @@
         segments.push({ type: "text", value: text.substring(lastIndex, match.index) });
       }
 
-      // The matched reference
-      segments.push({
-        type: "ref",
-        value: match[0],
-        bookNum: bookNum,
-        ref: ref
-      });
-
-      lastIndex = match.index + match[0].length;
+      // The matched reference, or the chapters of a list one by one
+      var numberAt = match.index + bookName.length + match[0].substring(bookName.length).search(/\d/);
+      var list = chapterList(text.substring(numberAt), bookNum);
+      if (list) {
+        list.parts[0].value = text.substring(match.index, numberAt) + list.parts[0].value;
+        segments = segments.concat(list.parts);
+        lastIndex = numberAt + list.length;
+      } else {
+        segments.push({
+          type: "ref",
+          value: match[0],
+          bookNum: bookNum,
+          ref: ref
+        });
+        lastIndex = match.index + match[0].length;
+      }
 
       // ── Check for dot and semicolon continuations ──
       // Dot (.) = same chapter, different verse(s):  10,29.31  or  17,4-6. 24-41
@@ -395,6 +430,16 @@
           if (/^[^\d]/.test(afterNumSpace)) {
             break; // e.g. "2 Metraščių..." → new book reference
           }
+        }
+
+        // "Dan 2, 4; 7, 8 skyriai": chapters after the semicolon
+        var contList = chapterList(afterSemi, bookNum);
+        if (contList) {
+          segments.push({ type: "text", value: semiMatch[0] });
+          segments = segments.concat(contList.parts);
+          contPos += semiMatch[0].length + contList.length;
+          lastIndex = contPos;
+          break;
         }
 
         // Try to match a continuation reference

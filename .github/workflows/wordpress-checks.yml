@@ -55,6 +55,8 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Reference parser test
+        run: node tests/references.cjs
       # Boots WordPress in WordPress Playground (PHP compiled to WebAssembly, no
       # database server), activates this code, then loads the front end and
       # every wp-admin menu page. See .github/playground/smoke.py.
