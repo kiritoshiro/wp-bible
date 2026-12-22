@@ -4,7 +4,7 @@ Tags: bible, verses, popup, lithuanian, references
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 License: GPLv2 or later
 
 Automatically detects Bible verse references on your WordPress site and shows a popup with the verse text.
@@ -28,6 +28,9 @@ Bible plugin scans your site content for Bible references and makes them interac
 To keep references in some part of a page as plain text, add the attribute `data-bible-skip` to an element around it, for example `<nav data-bible-skip>`. The page title (h1) is always left alone.
 
 == Changelog ==
+
+= 1.1.12 =
+* A list of chapters is no longer read as a verse: "Danieliaus 2, 7 ir 8 skyrių" links chapters 2, 7 and 8 one by one (it showed Daniel 2:7), also "Danieliaus 2 ir 7 skyriai" and "2 Kor 8, 9 sk.".
 
 = 1.1.11 =
 * The page title (h1) and anything inside an element marked `data-bible-skip` stay plain text, for example navigation links named after a chapter ("Danieliaus 8. Dangaus Galybių Vadas").
