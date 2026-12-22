@@ -4,7 +4,7 @@ Tags: bible, verses, popup, lithuanian, references
 Requires at least: 6.2
 Tested up to: 6.7
 Requires PHP: 8.4
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 License: GPLv2 or later
 
 Automatically detects Bible verse references on your WordPress site and shows a popup with the verse text.
@@ -26,6 +26,11 @@ Bible plugin scans your site content for Bible references and makes them interac
 * `Teisėjų 3,14` — Full Lithuanian names
 
 == Changelog ==
+
+= 1.1.11 =
+* The page title (h1) and anything inside an element marked `data-bible-skip` stay plain text, for example navigation links named after a chapter ("Danieliaus 8. Dangaus Galybių Vadas").
+* References keep the font of the text around them on the ALPS theme.
+* PHP 8.4 is the minimum.
 
 = 1.1.10 =
 * Security: an update is installed only when the downloaded bible.zip matches the SHA-256 digest that GitHub's release API reports for it. A release without a valid digest is no longer offered; before, the checksum was skipped when the digest was missing.

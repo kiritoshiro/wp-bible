@@ -4,6 +4,8 @@
 
 /* Reference link styling */
 .bible-ref {
+  /* The ALPS theme gives spans its sans-serif font. */
+  font-family: inherit;
   color: #1a5276;
   border-bottom: 1px dotted #1a5276;
   cursor: pointer;
