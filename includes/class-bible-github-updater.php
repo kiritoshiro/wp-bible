@@ -167,7 +167,7 @@ class Bible_GitHub_Updater {
             'new_version'  => $release['version'],
             'url'          => $release['html_url'],
             'package'      => $release['asset']['browser_download_url'],
-            'requires'     => '5.0',
+            'requires'     => '6.7',
             'requires_php' => '8.4',
         );
 
@@ -204,7 +204,7 @@ class Bible_GitHub_Updater {
             'version'       => $release['version'],
             'author'        => 'Bible Plugin',
             'homepage'      => 'https://github.com/' . self::REPOSITORY,
-            'requires'      => '5.0',
+            'requires'      => '6.7',
             'requires_php'  => '8.4',
             'last_updated'  => isset( $release['published_at'] ) ? $release['published_at'] : '',
             'download_link' => $release['asset']['browser_download_url'],
