@@ -247,6 +247,8 @@
      2. DOM text walker
      ═══════════════════════════════════════════════ */
 
+  // The page title and anything marked data-bible-skip (e.g. navigation links
+  // named after a chapter) stay plain text.
   function walkTextNodes(root, callback) {
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
@@ -260,6 +262,7 @@
           p.classList.contains("bible-ref") ||
           p.closest(".bible-popup") ||
           p.closest(".bible-ref") ||
+          p.closest("h1, [data-bible-skip]") ||
           p.isContentEditable
         ) {
           return NodeFilter.FILTER_REJECT;
