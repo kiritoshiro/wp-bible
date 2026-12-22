@@ -25,12 +25,14 @@ Bible plugin scans your site content for Bible references and makes them interac
 * `Mal 3,1-6; 3,13-4,3` — Continuation with cross-chapter range
 * `Teisėjų 3,14` — Full Lithuanian names
 
+To keep references in some part of a page as plain text, add the attribute `data-bible-skip` to an element around it, for example `<nav data-bible-skip>`. The page title (h1) is always left alone.
+
 == Changelog ==
 
 = 1.1.11 =
 * The page title (h1) and anything inside an element marked `data-bible-skip` stay plain text, for example navigation links named after a chapter ("Danieliaus 8. Dangaus Galybių Vadas").
 * References keep the font of the text around them on the ALPS theme.
-* PHP 8.4 is the minimum.
+* PHP 8.4 is the minimum (1.1.10 needed 7.4).
 
 = 1.1.10 =
 * Security: an update is installed only when the downloaded bible.zip matches the SHA-256 digest that GitHub's release API reports for it. A release without a valid digest is no longer offered; before, the checksum was skipped when the digest was missing.
